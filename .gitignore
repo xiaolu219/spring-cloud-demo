@@ -1,0 +1,25 @@
+# IDEA
+.idea/
+*.iml
+
+# Maven
+target/
+*.class
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Spring Boot
+*.jar
+
+# temporary
+*.tmp
+
+# Spring config
+application.yml
+application-dev.yml
+application-prod.yml

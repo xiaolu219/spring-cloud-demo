@@ -1,0 +1,33 @@
+server:
+  port: 8082
+
+
+spring:
+  application:
+    name: product-service
+
+
+
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost/cloud_product?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username:
+    password:
+
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.cloud.order.entity
+
+  configuration:
+    map-underscore-to-camel-case: true
+
+    jackson:
+      date-format: yyyy-MM-dd HH:mm:ss
+      time-zone: Asia/Shanghai
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:10010/eureka/
+
