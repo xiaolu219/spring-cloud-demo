@@ -13,6 +13,7 @@ package com.cloud.product.controller;
 
 import com.cloud.product.entity.Product;
 import com.cloud.product.service.ProductService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
@@ -40,19 +41,52 @@ public class ProductController {
 //
 //        return productService.findById(id);
 //    }
-        @GetMapping("/{id}")
-        public Product getById(
-                @PathVariable("id") Long id
-        ){
-            Product product = new Product();
+//            @GetMapping("/{id}")
+//            public Product getById(
+//                    @PathVariable Long id,
+//                    HttpServletRequest request,
+//                      @RequestParam String token
+//            ){
+//
+//                System.out.println(
+//                        "Gateway传来的Header:"
+//                                + request.getHeader("X-Test")
+//                );
+//
+//
+//                System.out.println(token);
+//
+//
+//                Product product = new Product();
+//
+//                product.setId(id);
+//                product.setProductName("手机");
+//                product.setProductPrice(5999L);
+//
+//                return product;
+//            }
 
-            product.setId(id);
-            product.setProductName("手机");
-            product.setProductPrice(5999L);
+    @GetMapping("/{id}")
+    public Product get(
+            @PathVariable Long id,
+            HttpServletRequest request,
+            @RequestHeader("X-User-Id") String userId
+    ){
 
-            return product;
 
-        }
+
+
+        System.out.println(
+                "当前用户:"
+                        + userId
+        );
+
+
+        return productService.findById(id);
+
+    }
+
+
 
 
     @GetMapping("/stock")
@@ -71,6 +105,7 @@ public class ProductController {
     ){
 
         System.out.println(product);
+
 
         product.setProductName("Feign创建商品");
 
