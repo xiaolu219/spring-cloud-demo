@@ -31,14 +31,70 @@ public class ProductController {
     private ProductService productService;
 
 
-    @GetMapping("/{id}")
-    public Product findById(@PathVariable Long id){
+//    @GetMapping("/{id}")
+//    public Product findById(@PathVariable Long id){
+//
+//        System.out.println(
+//                "product-service端口：" + port
+//        );
+//
+//        return productService.findById(id);
+//    }
+        @GetMapping("/{id}")
+        public Product getById(
+                @PathVariable("id") Long id
+        ){
+            Product product = new Product();
 
-        System.out.println(
-                "product-service端口：" + port
-        );
+            product.setId(id);
+            product.setProductName("手机");
+            product.setProductPrice(5999L);
 
-        return productService.findById(id);
+            return product;
+
+        }
+
+
+    @GetMapping("/stock")
+    public Integer getStock(
+            @RequestParam("productId") Long productId
+    ){
+
+        System.out.println("查询商品库存:" + productId);
+
+        return 888;
+    }
+
+    @PostMapping("/product")
+    public Product add(
+            @RequestBody Product product
+    ){
+
+        System.out.println(product);
+
+        product.setProductName("Feign创建商品");
+
+        return product;
+    }
+
+//    @GetMapping("/header")
+//    public String header(
+//            @RequestHeader("username") String username
+//    ){
+//
+//        System.out.println("收到username:" + username);
+//
+//        return username;
+//
+//    }
+
+    @GetMapping("/header")
+    public String header(
+            @RequestHeader("Authorization") String token
+    ){
+
+        return token;
+
     }
 
 }
